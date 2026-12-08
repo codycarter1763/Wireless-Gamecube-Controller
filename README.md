@@ -20,9 +20,7 @@ Referring to a very useful reverse-engineering experiment for the Gamecube proto
 
 ## The Data Wire
  
-The data line is **open-drain**. A pull-up
-resistor holds it at 3.3 V, and the console or the pad pulls it low to
-send the data packet.
+The data line uses an open-drain configuration. Devices communicate by pulling the line LOW or releasing it, allowing a pull-up resistor to bring the signal HIGH.
  
 | Pin | Signal |
 |---|---|
@@ -33,11 +31,43 @@ send the data packet.
 | 5 | Not connected |
 | 6 | 3.3 V (logic) |
 | 7 | Cable shield / ground |
-## Data Packet
 
+## Data Packet
+The console sends commands to request controller information.
+
+| Command | Value | Function |
+|---|---|---|
+| Controller ID | `0x00` | Requests controller identification |
+| Poll | `0x40` | Requests current button and analog inputs |
+| Origin | `0x41` | Requests controller calibration values |
+| Recalibrate | `0x42` | Requests recalibration data |
+| Reset | `0xFF` | Resets controller communication |
+
+A standard controller poll returns an 8-byte response containing button states, joystick positions, C-stick positions, and analog trigger values as shown below.
+
+
+<img width="1225" height="252" alt="image" src="https://github.com/user-attachments/assets/12dbf96c-cd91-4f85-80b8-9de42abdd931" />
+
+## Low-Latency Receiver Architecture
+
+One of the main design considerations was ensuring that wireless communication would not interfere with the GameCube's Joybus timing requirements. Rather than forwarding each console poll over the wireless link, the receiver maintains the latest controller state locally. When a new wireless packet arrives, the receiver updates its internal controller state and pre-encodes the appropriate Joybus responses. 
+
+This architecture allows the receiver to handle GameCube communication independently of the wireless link, significantly reducing the effect of radio latency on controller response time.
 
 
 # Installation
+## Hardware Requirements
+
+| Component | Quantity | 
+|---|---|
+| Pro Micro nRF52840 | 2 | 
+| Original or third party GameCube controller | 1 | 
+| LiPo battery (I used 2 1000 mAh batteries in parallel) | 1 | 
+| 3.3V to 5V Boost Converter (For rumble) | 1 | 
+| 1 kΩ pull-up resistor | 1 |  
+| Wiring and soldering supplies | - | 
+
+**Important:** Use a 3.3 V-compatible nRF52840 board. The GameCube data line must not be connected directly to a 5 V GPIO input.
 
 # Testing
 
