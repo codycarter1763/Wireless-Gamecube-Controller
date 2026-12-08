@@ -52,7 +52,7 @@ A standard controller poll returns an 8-byte response containing button states, 
 
 One of the main design considerations was ensuring that wireless communication would not interfere with the GameCube's Joybus timing requirements. Rather than forwarding each console poll over the wireless link, the receiver maintains the latest controller state locally. When a new wireless packet arrives, the receiver updates its internal controller state and pre-encodes the appropriate Joybus responses. 
 
-This architecture allows the receiver to handle GameCube communication independently of the wireless link, significantly reducing the effect of radio latency on controller response time.
+This architecture allows the receiver to handle GameCube communication independently of the wireless link, significantly reducing the effect of radio latency on controller to console response time.
 
 
 # Installation
@@ -62,7 +62,8 @@ This architecture allows the receiver to handle GameCube communication independe
 |---|---|
 | Pro Micro nRF52840 | 2 | 
 | Original or third party GameCube controller | 1 | 
-| LiPo battery (I used 2 1000 mAh batteries in parallel) | 1 | 
+| LiPo battery (I used 2 1000 mAh batteries in parallel) | 1 |
+| 1A 3.7V Lithium Battery Charging Board (For faster charging than onboard nRF) | 1 | 
 | 3.3V to 5V Boost Converter (For rumble) | 1 | 
 | 1 kΩ pull-up resistor | 1 |  
 | Wiring and soldering supplies | - | 
@@ -72,6 +73,8 @@ This architecture allows the receiver to handle GameCube communication independe
 ## Schematic
 
 ## Routing Controller Case
+
 # Testing
 
 # Conclusion
+Feel free to take this repo and either improve on the software or install into your own controller!
