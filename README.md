@@ -69,6 +69,9 @@ This architecture allows the receiver to handle GameCube communication independe
 
 **Important:** Use a 3.3 V-compatible nRF52840 board. The GameCube data line must not be connected directly to a 5 V GPIO input.
 
+## Schematic
+
+## Routing Controller Case
 # Testing
 
 # Conclusion
